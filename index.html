@@ -9,8 +9,8 @@
   <link rel="icon" href="photos/logo.webp" type="image/webp">
   <link rel="preload" href="fonts/heebo.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="photos/friends.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="school.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="school.js?v=3"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -27,9 +27,21 @@
       }
     }
   </script>
+<link rel="stylesheet" href="accessibility.css?v=3">
+<script defer src="accessibility.js?v=3" data-site="meirim"></script>
+  <noscript>
+    <style>
+      .bar {position:relative}
+      .bar-content {height:auto;flex-wrap:wrap;padding-block:8px}
+      #menu {display:flex;order:3;position:static;flex-wrap:wrap;gap:8px 16px;max-height:none;width:100%;padding:8px;box-shadow:none}
+      .menu-toggle,.pagers,.see-all,.privacy-link,#photos {display:none}
+    </style>
+  </noscript>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
+<a class="skip" href="#contact">דילוג ליצירת קשר</a>
+<a class="skip" href="accessibility.html">הצהרת נגישות ודיווח על קושי</a>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <symbol id="whatsapp" viewBox="0 0 24 24">
@@ -81,12 +93,12 @@
     </nav>
     <div class="bar-actions">
       <a href="#contact" class="button navy top-contact"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>יצירת קשר</a>
-      <button class="menu-toggle round" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+      <button type="button" class="menu-toggle round" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
-<main id="main">
-  <section class="hero" id="home" aria-labelledby="main-title">
+<main id="main" tabindex="-1">
+  <section class="hero" id="home" tabindex="-1" aria-labelledby="main-title">
     <div class="wrap hero-inner">
       <div class="intro">
         <p class="kicker">ברוכים הבאים לבית הספר מאירים</p>
@@ -101,7 +113,7 @@
         <div class="shot">
           <div class="photo-back"></div>
           <div class="photo-window">
-            <img class="hero-photo friends" alt="שני חברים מחייכים בחגיגת יום הולדת בכיתה" src="photos/friends.webp" fetchpriority="high" draggable="false">
+            <img class="hero-photo friends" alt="שני תלמידים מחייכים מאחורי שולחן עם עוגה וכיבוד בכיתה" src="photos/friends.webp" fetchpriority="high" draggable="false">
           </div>
           <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
           <svg class="friend-heart" viewBox="0 0 108 102" aria-hidden="true">
@@ -114,6 +126,7 @@
           </svg>
           <svg class="stars" viewBox="0 0 64 64" aria-hidden="true"><use href="#spark" x="1" y="0" width="34" height="40" fill="#ffc813"/><use href="#spark" x="34" y="29" width="23" height="27" fill="#5eb6e6"/></svg>
         </div>
+        <div class="sr-only hero-update" dir="rtl" role="status" aria-atomic="true"></div>
         <div class="pagers" role="group" aria-label="מעבר בין תמונות">
           <button type="button" aria-label="תמונה 1, חברים בכיתה" aria-pressed="true"></button>
           <button type="button" aria-label="תמונה 2, יצירה עם עלי שלכת" aria-pressed="false"></button>
@@ -124,7 +137,7 @@
     </div>
     <svg class="wave" viewBox="0 0 1440 85" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35C214 103 371 55 589 32 841 2 920 99 1207 48 1300 32 1373 12 1440 20V86H0Z" fill="white"/></svg>
   </section>
-  <section id="why" class="wrap why block" aria-labelledby="why-title">
+  <section id="why" tabindex="-1" class="wrap why block" aria-labelledby="why-title">
     <h2 id="why-title" class="headline">למה לבחור במאירים?<svg aria-hidden="true"><use href="#ray"/></svg></h2>
     <div class="reasons">
       <article class="benefit blue">
@@ -149,17 +162,32 @@
       </article>
     </div>
   </section>
-  <section class="gallery block" id="gallery" aria-labelledby="gallery-title">
+  <section class="gallery block" id="gallery" tabindex="-1" aria-labelledby="gallery-title">
     <div class="wrap">
       <div class="gallery-head">
         <h2 id="gallery-title" class="headline">רגעים במאירים<svg aria-hidden="true"><use href="#ray"/></svg></h2>
         <button class="see-all" type="button" aria-expanded="false" aria-controls="photos"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg><span>לכל התמונות (13)</span></button>
       </div>
       <div class="photo-grid" id="photos"></div>
-      <noscript><div class="photo-grid"><img src="photos/autumn.webp" alt="יוצרים בסתיו"><img src="photos/candles.webp" alt="הדלקת נרות"><img src="photos/pencils.webp" alt="לומדים בקבוצות"><img src="photos/friends.webp" alt="חברים בכיתה"><img src="photos/leaves.webp" alt="פעילות בכיתה"></div></noscript>
+      <p class="gallery-update sr-only" role="status" aria-atomic="true"></p>
+      <noscript><div class="photo-grid">
+        <img loading="lazy" src="photos/autumn.webp" alt="תלמיד מחזיק דבק ולפניו עלי שלכת ודף בשיעור יצירה">
+        <img loading="lazy" src="photos/pencils.webp" alt="ארבעה תלמידים עובדים בחוברות סביב שולחן משותף">
+        <img loading="lazy" src="photos/candles.webp" alt="תלמידים מדליקים נרות לזכר הרב עובדיה יוסף">
+        <img loading="lazy" src="photos/friends.webp" alt="שני תלמידים מחייכים מאחורי שולחן עם עוגה וכיבוד בכיתה">
+        <img loading="lazy" src="photos/leaves.webp" alt="תלמידים ממיינים עלי שלכת על השולחן בכיתה">
+        <img loading="lazy" src="photos/workbooks.webp" alt="שני תלמידים קוראים וכותבים בחוברות">
+        <img loading="lazy" src="photos/yard.jpeg" alt="שולחנות טניס שולחן בחצר בית הספר">
+        <img loading="lazy" src="photos/group.webp" alt="שלושה תלמידים מתרגלים כתיבה בקבוצה">
+        <img loading="lazy" src="photos/heritage.webp" alt="תמונת הרב עובדיה יוסף ונרות זיכרון בצורת אותיות על שולחן">
+        <img loading="lazy" src="photos/reading.webp" alt="שני תלמידים קוראים סיפור מאויר">
+        <img loading="lazy" src="photos/prayer.webp" alt="תלמיד מכסה את עיניו בכף ידו ליד תמונת הרב">
+        <img loading="lazy" src="photos/english.webp" alt="קבוצה בכיתה מתרגלת מילים באנגלית">
+        <img loading="lazy" src="photos/remember.webp" alt="תלמידים לצד נרות זיכרון דולקים. אחד מהם מכסה את עיניו בשתי ידיו">
+      </div></noscript>
     </div>
   </section>
-  <section id="parents" class="wrap block info" aria-labelledby="parents-title">
+  <section id="parents" tabindex="-1" class="wrap block info" aria-labelledby="parents-title">
     <div class="questions">
       <h2 class="headline" id="parents-title">מידע להורים<svg aria-hidden="true"><use href="#ray"/></svg></h2>
       <details open>
@@ -176,20 +204,20 @@
         <p>לתיאום שיחה ולקבלת פרטים על תהליך הרישום, אפשר להתקשר לרב אריאל פרץ במספר <a href="tel:+972504447935"><bdi>050-444-7935</bdi></a> או <a href="#contact">להשאיר פרטים בטופס</a>.</p>
       </details>
     </div>
-    <div class="location" id="location">
+    <section class="location" id="location" tabindex="-1" aria-labelledby="location-title">
       <img class="yard" src="photos/yard.jpeg" width="1536" height="2048" loading="lazy" alt="חצר בית הספר מאירים ובה שולחנות טניס שולחן">
       <div class="where">
-        <h2><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>איך מגיעים?</h2>
+        <h2 id="location-title"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>איך מגיעים?</h2>
         <address>רחוב זבולון 31, מגדל העמק</address>
         <div class="directions">
-          <a class="button navy" href="https://www.waze.com/ul?q=%D7%96%D7%91%D7%95%D7%9C%D7%95%D7%9F%2031%2C%20%D7%9E%D7%92%D7%93%D7%9C%20%D7%94%D7%A2%D7%9E%D7%A7%2C%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C&amp;navigate=yes" target="_blank" rel="noopener noreferrer" aria-label="ניווט לבית הספר דרך Waze">ניווט ב־<bdi>Waze</bdi></a>
-          <a class="button outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D7%96%D7%91%D7%95%D7%9C%D7%95%D7%9F%2031%2C%20%D7%9E%D7%92%D7%93%D7%9C%20%D7%94%D7%A2%D7%9E%D7%A7%2C%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C" target="_blank" rel="noopener noreferrer" aria-label="ניווט לבית הספר דרך Google Maps"><bdi>Google Maps</bdi></a>
+          <a class="button navy" href="https://www.waze.com/ul?q=%D7%96%D7%91%D7%95%D7%9C%D7%95%D7%9F%2031%2C%20%D7%9E%D7%92%D7%93%D7%9C%20%D7%94%D7%A2%D7%9E%D7%A7%2C%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C&amp;navigate=yes" target="_blank" rel="noopener noreferrer" aria-label="ניווט ב־Waze לבית הספר">ניווט ב־<bdi lang="en">Waze</bdi></a>
+          <a class="button outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D7%96%D7%91%D7%95%D7%9C%D7%95%D7%9F%2031%2C%20%D7%9E%D7%92%D7%93%D7%9C%20%D7%94%D7%A2%D7%9E%D7%A7%2C%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C" target="_blank" rel="noopener noreferrer" aria-label="Google Maps, ניווט לבית הספר"><bdi lang="en">Google Maps</bdi></a>
         </div>
         <a class="loc-link" href="https://wa.me/972556635748" target="_blank" rel="noopener noreferrer" data-wa="שלום, נשמח לתאם ביקור בבית הספר מאירים במגדל העמק. מתי נוכל להגיע?">לתיאום ביקור בוואטסאפ</a>
       </div>
-    </div>
+    </section>
   </section>
-  <section id="contact" class="contact block" aria-labelledby="contact-title">
+  <section id="contact" tabindex="-1" class="contact block" aria-labelledby="contact-title">
     <div class="wrap contact-content">
       <div class="reach">
         <svg class="contact-sun" aria-hidden="true"><use href="#sun"/></svg>
@@ -201,20 +229,37 @@
           <a href="https://wa.me/972556635748" target="_blank" rel="noopener noreferrer" data-wa="שלום, נשמח לשוחח על היכרות ורישום לבית הספר מאירים."><svg class="wa-icon" aria-hidden="true"><use href="#whatsapp"/></svg>שליחת הודעה בוואטסאפ</a>
         </div>
       </div>
-      <form id="inquiry" method="post" action="https://formsubmit.co/apa7881@gmail.com" aria-labelledby="form-title">
+      <form id="inquiry" method="post" action="https://formsubmit.co/apa7881@gmail.com" aria-labelledby="form-title" aria-describedby="privacy-info">
         <h3 id="form-title">השאירו פרטים ונחזור אליכם</h3>
         <div class="form-grid">
-          <label>שם ההורה<input type="text" name="name" autocomplete="name" required maxlength="60" placeholder="שם מלא" pattern=".*\S.*"></label>
-          <label>מספר טלפון<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="22" placeholder="מספר לחזרה"></label>
-          <label class="span-all">כתובת אימייל <span>(לא חובה)</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="150" placeholder="example@mail.com"></label>
-          <label class="span-all">במה נוכל לעזור? <span>(לא חובה)</span><textarea rows="2" name="message" maxlength="500" placeholder="למשל, נשמח לתאם ביקור לקראת כיתה א׳."></textarea></label>
+          <div>
+            <label for="parent-name">שם ההורה <span>(חובה)</span></label>
+            <input id="parent-name" type="text" name="name" autocomplete="name" dir="auto" required maxlength="60" placeholder="שם מלא" pattern=".*\S.*" aria-describedby="name-error">
+            <p class="field-error" id="name-error"></p>
+          </div>
+          <div>
+            <label for="parent-phone">מספר טלפון <span>(חובה)</span></label>
+            <input id="parent-phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" required maxlength="22" placeholder="050-1234567" aria-describedby="phone-hint phone-error">
+            <p id="phone-hint" class="hint">כולל קידומת.</p>
+            <p class="field-error" id="phone-error"></p>
+          </div>
+          <div class="span-all">
+            <label for="parent-email">כתובת אימייל <span>(לא חובה)</span></label>
+            <input id="parent-email" name="email" type="email" inputmode="email" dir="ltr" autocomplete="email" maxlength="150" placeholder="example@mail.com" aria-describedby="email-error">
+            <p class="field-error" id="email-error"></p>
+          </div>
+          <div class="span-all">
+            <label for="inquiry-text">במה נוכל לעזור? <span>(לא חובה)</span></label>
+            <textarea id="inquiry-text" rows="2" name="message" dir="auto" maxlength="500" placeholder="למשל, נשמח לתאם ביקור לקראת כיתה א׳." aria-describedby="message-hint"></textarea>
+            <p id="message-hint" class="hint">עד 500 תווים, ללא פרטים אישיים של ילדים.</p>
+          </div>
         </div>
         <input type="hidden" name="_subject" value="פנייה חדשה מאתר בית הספר מאירים">
         <input type="hidden" name="_template" value="table">
         <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="privacy">הפרטים יועברו דרך FormSubmit לאימייל של הרב אריאל פרץ לצורך חזרה אליכם. נא למלא פרטי הורה בלבד, ללא מידע אישי על הילדים.</p>
+        <p class="privacy" id="privacy-info">יש למלא פרטי הורה בלבד. הפרטים יועברו דרך <bdi lang="en">FormSubmit</bdi> לאימייל של הרב אריאל פרץ כדי שיוכל לחזור אליכם.</p>
         <button class="button gold submit" type="submit">שליחת פרטים</button>
-        <div class="status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+        <div class="status" role="status" aria-atomic="true" tabindex="-1"></div>
         <div class="fallback" hidden><a class="send-mail" href="mailto:apa7881@gmail.com">שליחה דרך אפליקציית המייל</a> או <a href="https://wa.me/972556635748" target="_blank" rel="noopener noreferrer">פנייה בוואטסאפ</a>.</div>
       </form>
     </div>
@@ -224,13 +269,15 @@
   <div class="wrap bottom">
     <a href="#home"><img src="photos/logo.webp" alt="מאירים, חזרה לראש העמוד" loading="lazy" width="2048" height="975"></a>
     <span>© בית ספר מאירים ליהדות ומדעים</span>
-    <div><button class="privacy-link" type="button">פרטיות</button><a href="#home">חזרה לראש העמוד</a></div>
+    <div><a href="accessibility.html">הצהרת נגישות</a><button class="privacy-link" type="button" aria-haspopup="dialog" aria-controls="privacy">פרטיות</button><a href="#home">חזרה לראש העמוד</a></div>
   </div>
 </footer>
-<dialog id="viewer" aria-label="גלריית תמונות" dir="rtl">
+<dialog id="viewer" aria-label="גלריית תמונות" aria-describedby="viewer-tip viewer-description" dir="rtl">
+  <p class="sr-only" id="viewer-tip">למעבר בין תמונות אפשר להשתמש במקשי החצים או בכפתורי הגלריה. לסגירה אפשר ללחוץ על מקש אסקייפ.</p>
   <div class="viewer-core">
     <button class="round closer" type="button" aria-label="סגירת הגלריה" autofocus>×</button>
-    <figure><img class="full" alt=""><figcaption aria-live="polite"><span></span><bdi></bdi></figcaption></figure>
+    <figure><img class="full" alt=""><figcaption><span></span><bdi dir="ltr" aria-hidden="true"></bdi></figcaption></figure>
+    <div class="viewer-update sr-only" id="viewer-description" role="status" aria-atomic="true"></div>
     <button class="round prev" type="button" aria-label="התמונה הקודמת"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     <button class="round next" type="button" aria-label="התמונה הבאה"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
   </div>

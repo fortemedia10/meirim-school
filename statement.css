@@ -1,0 +1,27 @@
+@font-face{font-family:Heebo;src:url('fonts/heebo.woff') format('woff');font-style:normal;font-weight:100 900;font-display:swap}
+:root{--paper:#fff;--print:#183863;--accent:#075782;--soft:#e6f5ff;--sub:#334964;--face:Heebo;--img:7.8rem}
+*{box-sizing:border-box}
+html{scroll-padding-block:1.3rem 90px;background:var(--paper);color:var(--print)}
+body{margin:auto;width:min(90%,47rem);font-family:var(--face),Arial,sans-serif;font-size:1.125rem;line-height:1.72;overflow-wrap:anywhere}
+button{border:0;cursor:pointer;font:inherit}
+a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.15em}
+.skip{position:fixed;top:10px;background:var(--paper);padding:.8em;z-index:5;transform:translateY(-160%)}
+.skip:focus{transform:none}
+header,.back{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{margin:1.4rem auto 2.8rem;font-weight:620;font-size:1rem}
+.back img{width:min(32vw,var(--img));height:auto}
+h1,h2,p{margin:0}h1,h2{line-height:1.22;letter-spacing:-.019em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,8vw,4.2rem);font-weight:820}
+h2{font-size:1.55rem;margin:1.8em 0 .55em}
+.date{font-size:1rem;color:var(--sub);margin:.4em 0 1.6em}
+.lead{font-size:1.2rem}
+#report{margin:1.65em auto;padding:clamp(1rem,4vw,2rem);background:var(--soft);border-radius:1.4rem}
+#report h2{margin-top:0}
+.methods{list-style:none;padding:0;margin:.7em 0 0}.methods a{font-weight:680;display:inline-block;max-width:100%}
+p+p{margin-top:.8em}ul{padding-inline-start:1.15em}li{margin-top:.6em}
+kbd{font-size:.95em;font-family:Arial,sans-serif;font-weight:700}
+footer{margin:2em 0 calc(80px + var(--acc-bottom))}
+html.acc-contrast{--paper:#000;--print:#fff;--soft:#000;--sub:#fff;--accent:#ffeb76}
+.acc-contrast #report{outline:2px solid currentColor}
+@media print{#access-open,header,footer,.skip{display:none!important}html{font-size:10pt!important;color:black;background:white}body{width:100%;color:black}h2{break-after:avoid}#report{break-inside:avoid}a,.date{color:black}}

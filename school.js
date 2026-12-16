@@ -16,31 +16,58 @@ function openMenu(open) {
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'סגירת תפריט' : 'פתיחת תפריט');
 }
-toggle.addEventListener('click', () => openMenu(!menu.classList.contains('is-open')));
+// Keep the disclosure and its links adjacent in reading order on narrow screens.
+const actions = one('.bar-actions');
+const narrow = matchMedia('(max-width: 60em), (max-width: 960px)');
+function adaptMenu() {
+  const compact = narrow.matches || document.documentElement.classList.contains('acc-large');
+  if (bar.classList.contains('compact') === compact) return;
+  const focus = document.activeElement;
+  const wasInside = menu.contains(focus);
+  bar.classList.toggle('compact',compact);
+  openMenu(false);
+  if (compact) actions.after(menu);
+  else actions.before(menu);
+  if (wasInside || focus === toggle) (compact ? toggle : links[0]).focus({preventScroll:true});
+}
+adaptMenu();
+narrow.addEventListener('change',adaptMenu);
+new MutationObserver(adaptMenu).observe(document.documentElement,{attributeFilter:['class']});
+toggle.addEventListener('click',() => {
+  const open = !menu.classList.contains('is-open');
+  // Some touch browsers do not focus a pressed button.
+  toggle.focus({preventScroll:true});
+  openMenu(open);
+  if(open) menu.scrollTop = 0;
+});
 document.addEventListener('click', e => {
   if (!toggle.contains(e.target) && (!menu.contains(e.target) || e.target.closest('a'))) openMenu(false);
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+  const link = e.target.closest('a[href^="#"]');
+  if (!link || !link.hash) return;
+  // Leave scrolling, link history and the back button to the browser.
+  document.getElementById(link.hash.slice(1))?.focus({preventScroll:true});
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+    e.preventDefault();
     openMenu(false);
     toggle.focus();
   }
 });
-bar.addEventListener('focusout', e => {
-  if (e.relatedTarget && !bar.contains(e.relatedTarget)) openMenu(false);
+document.addEventListener('focusin',e => {
+  if (e.target !== toggle && !menu.contains(e.target)) openMenu(false);
 });
-toggle.addEventListener('keydown', e => {
-  if (e.key === 'Tab' && !e.shiftKey && menu.classList.contains('is-open')) {
-    e.preventDefault(); links[0].focus();
+many('a[target="_blank"]').forEach(link => {
+  const suffix = ' (נפתח בחלון חדש)';
+  if(link.hasAttribute('aria-label')) link.setAttribute('aria-label',link.getAttribute('aria-label') + suffix);
+  else {
+    const hint=document.createElement('span');
+    hint.className='sr-only';
+    hint.textContent=suffix;
+    link.append(hint);
   }
 });
-links.at(-1).addEventListener('keydown', e => {
-  if (e.key === 'Tab' && !e.shiftKey && menu.classList.contains('is-open')) {
-    e.preventDefault(); openMenu(false); toggle.focus();
-  }
-});
-const desktop = window.matchMedia('(min-width:961px)');
-desktop.addEventListener('change', () => openMenu(false));
 let last = -1;
 function updateActive(){
   const marker = bar.offsetHeight + Math.min(165, window.innerHeight * .22);
@@ -50,7 +77,7 @@ function updateActive(){
     if (y <= marker) current = i;
   });
   // On larger screens the FAQ and directions are side by side.
-  if (current === 4 && window.matchMedia('(min-width: 761px)').matches && location.hash !== '#location') current = 3;
+  if (current === 4 && one('#location').getBoundingClientRect().left < one('.questions').getBoundingClientRect().left && location.hash !== '#location') current = 3;
   if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = sections.length - 1;
   if (current === last) return;
   last = current;
@@ -66,32 +93,36 @@ window.addEventListener('load',updateActive);
 updateActive();
 
 const photos = [
-  ['autumn','יוצרים עם עלי שלכת','תלמיד מדביק עלים צבעוניים על דף בשיעור יצירה',39],
+  ['autumn','יוצרים עם עלי שלכת','תלמיד מחזיק דבק ולפניו עלי שלכת ודף בשיעור יצירה',39],
   ['pencils','לומדים בקבוצות','ארבעה תלמידים עובדים בחוברות סביב שולחן משותף',51],
   ['candles','מדליקים נרות זיכרון','תלמידים מדליקים נרות לזכר הרב עובדיה יוסף',50],
-  ['friends','חוגגים יום הולדת בכיתה','שני חברים מחייכים בחגיגת יום הולדת בכיתה',32],
-  ['leaves','הסתיו מגיע לכיתה','תלמידים יוצרים בעזרת עלים שאספו',33],
+  ['friends','חוגגים יום הולדת בכיתה','שני תלמידים מחייכים מאחורי שולחן עם עוגה וכיבוד בכיתה',32],
+  ['leaves','הסתיו מגיע לכיתה','תלמידים ממיינים עלי שלכת על השולחן בכיתה',33],
   ['workbooks','עבודה בחוברות','שני תלמידים קוראים וכותבים בחוברות',32],
   ['yard','הפסקה בחצר','שולחנות טניס שולחן בחצר בית הספר',51],
   ['group','מתרגלים יחד','שלושה תלמידים מתרגלים כתיבה בקבוצה',47],
-  ['heritage','פינת זיכרון','תמונת הרב עובדיה יוסף ונרות זיכרון בבית הספר',48],
+  ['heritage','פינת זיכרון','תמונת הרב עובדיה יוסף ונרות זיכרון בצורת אותיות על שולחן',48],
   ['reading','שעת קריאה','שני תלמידים קוראים סיפור מאויר',43],
-  ['prayer','רגע של תפילה','תלמיד בתפילה לצד פינת הזיכרון',50],
+  ['prayer','רגע של תפילה','תלמיד מכסה את עיניו בכף ידו ליד תמונת הרב',50],
   ['english','שיעור אנגלית','קבוצה בכיתה מתרגלת מילים באנגלית',47],
-  ['remember','תפילה משותפת','ילדים מתפללים לצד נרות זיכרון',37]
+  ['remember','תפילה משותפת','תלמידים לצד נרות זיכרון דולקים. אחד מהם מכסה את עיניו בשתי ידיו',37]
 ].map(([key,caption,alt,y]) => ({key,caption,alt,y,src:'photos/'+key+(key==='yard'?'.jpeg':'.webp')}));
 const featured = ['friends','autumn','pencils','candles'].map(key => photos.find(p => p.key === key));
 const mainPhoto = one('.hero-photo');
 const dots = many('.pagers button');
 let heroIndex = 0;
 const reduced = window.matchMedia('(prefers-reduced-motion:reduce)');
+function photoDescription(index, list) {
+  return 'תמונה ' + (index + 1) + ' מתוך ' + list.length + '. ' + list[index].alt + '.';
+}
 function switchHero(n) {
   heroIndex = (n + featured.length) % featured.length;
   const photo = featured[heroIndex];
+  one('.hero-update').textContent = photoDescription(heroIndex,featured);
   mainPhoto.src = photo.src;
   mainPhoto.alt = photo.alt;
   mainPhoto.className = 'hero-photo ' + photo.key;
-  if(!reduced.matches && mainPhoto.animate) mainPhoto.animate([{opacity:.45},{opacity:1}], {duration:230});
+  if(!document.documentElement.classList.contains('acc-still') && (!reduced.matches || document.documentElement.classList.contains('acc-motion-allowed')) && mainPhoto.animate) mainPhoto.animate([{opacity:.45},{opacity:1}], {duration:230});
   dots.forEach((dot,i) => dot.setAttribute('aria-pressed',String(i === heroIndex)));
 }
 dots.forEach((dot,i) => dot.addEventListener('click',() => switchHero(i)));
@@ -113,7 +144,7 @@ swipe(one('.photo-window'), step => switchHero(heroIndex + step));
 one('.pagers').addEventListener('keydown',e => {
   if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
   e.preventDefault();
-  switchHero(heroIndex + (e.key === 'ArrowLeft' ? 1 : -1));
+  switchHero(dots.indexOf(e.target) + (e.key === 'ArrowLeft' ? 1 : -1));
   dots[heroIndex].focus();
 });
 
@@ -127,6 +158,7 @@ let currentPhoto = 0;
 function displayPhoto(n) {
   currentPhoto = (n + photos.length) % photos.length;
   const photo = photos[currentPhoto];
+  one('.viewer-update').textContent = photoDescription(currentPhoto,photos);
   full.src = photo.src;
   full.alt = photo.alt;
   one('figcaption span').textContent = photo.caption;
@@ -137,7 +169,8 @@ const tiles = photos.map((photo, i) => {
   tile.className = 'tile';
   tile.type = 'button';
   tile.setAttribute('aria-haspopup', 'dialog');
-  tile.setAttribute('aria-label','הגדלת תמונה, '+photo.caption);
+  tile.setAttribute('aria-label','הגדלה. ' + photoDescription(i,photos));
+  tile.setAttribute('aria-controls','viewer');
   tile.hidden = i >= limit;
   const img = document.createElement('img');
   img.loading = 'lazy';
@@ -149,7 +182,7 @@ const tiles = photos.map((photo, i) => {
   tile.insertAdjacentHTML('beforeend','<span class="magnify" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span>');
   tile.addEventListener('click',() => {
     displayPhoto(i);
-    viewer.showModal();
+    openDialog(viewer,tile);
   });
   gallery.append(tile);
   return tile;
@@ -159,22 +192,40 @@ showAll.addEventListener('click', () => {
   showAll.setAttribute('aria-expanded',String(expand));
   one('span',showAll).textContent = expand ? 'הצגת פחות תמונות' : 'לכל התמונות (' + photos.length + ')';
   tiles.slice(limit).forEach(tile => tile.hidden = !expand);
+  one('.gallery-update').textContent = 'מוצגות ' + (expand ? photos.length : limit) + ' תמונות מתוך ' + photos.length + '.';
   if(!expand) one('#gallery').scrollIntoView({block:'start'});
-  else if (showAll.getBoundingClientRect().top > window.innerHeight || tiles[limit].getBoundingClientRect().top > window.innerHeight - 80) {
-    tiles[limit].scrollIntoView({block:'center'});
-    tiles[limit].focus({preventScroll:true});
-  }
   updateActive();
 });
 one('.prev').addEventListener('click',() => displayPhoto(currentPhoto - 1));
 one('.next').addEventListener('click',() => displayPhoto(currentPhoto + 1));
 viewer.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft') displayPhoto(currentPhoto + 1);
-  if (e.key === 'ArrowRight') displayPhoto(currentPhoto - 1);
+  if(e.altKey || e.metaKey || e.ctrlKey) return;
+  const ids = {ArrowLeft:currentPhoto+1,ArrowRight:currentPhoto-1,Home:0,End:photos.length-1};
+  if(Object.prototype.hasOwnProperty.call(ids,e.key)){
+    e.preventDefault();
+    displayPhoto(ids[e.key]);
+  }
 });
 swipe(full,step => displayPhoto(currentPhoto + step));
-one('.privacy-link').addEventListener('click',() => privacy.showModal());
+const triggers = new WeakMap();
+function openDialog(dialog, trigger) {
+  triggers.set(dialog,trigger);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  one('.closer',dialog).focus({preventScroll:true});
+}
+one('.privacy-link').addEventListener('click',e => openDialog(privacy,e.currentTarget));
 for (const dialog of [viewer,privacy]) {
+  dialog.addEventListener('close',() => {
+    if (!dialog.open && !one('dialog[open]')) triggers.get(dialog)?.focus({preventScroll:true});
+  });
+  dialog.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const controls = many('button,a[href]', dialog);
+    const first = controls[0], last = controls.at(-1);
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   one('.closer', dialog).addEventListener('click',() => dialog.close());
   dialog.addEventListener('click', e => {
     if (e.target === one('.viewer-core') || (dialog === viewer && e.target === viewer)) dialog.close();
@@ -186,7 +237,8 @@ for (const dialog of [viewer,privacy]) {
 }
 
 const form = one('#inquiry');
-const tel = form.elements.phone;
+const fields = ['name','phone','email'].map(key=>form.elements.namedItem(key));
+let sending = false;
 const submit = one('.submit',form);
 const statusLine = one('.status',form);
 const fallback = one('.fallback',form);
@@ -198,20 +250,46 @@ function validPhone(value){
   const clean = value.replace(/[\s().-]/g,'');
   return /^(?:0|\+?972)(?:(?:[23489]\d{7})|(?:[57]\d{8}))$/.test(clean) || /^\+(?!972)[1-9]\d{7,14}$/.test(clean);
 }
-tel.addEventListener('input',() => tel.setCustomValidity(''));
-form.addEventListener('input',() => {
-  if(!submit.disabled){ setStatus(''); fallback.hidden = true; }
+function messageFor(field) {
+  const value = field.value.trim();
+  if (field.name === 'name' && !value) return 'יש להזין את שם ההורה.';
+  if (field.name === 'phone' && !value) return 'יש להזין מספר טלפון לחזרה.';
+  if (field.name === 'phone' && !validPhone(value)) return 'יש להזין מספר עם קידומת, למשל 0501234567.';
+  if (field.name === 'email' && field.validity.typeMismatch) return 'נא לתקן את הכתובת, למשל name@example.com, או להשאיר את השדה ריק.';
+  return '';
+}
+function checkField(field) {
+  const error = messageFor(field);
+  one('#'+field.name+'-error').textContent = error;
+  if(error) field.setAttribute('aria-invalid','true');
+  else field.removeAttribute('aria-invalid');
+  return !error;
+}
+form.addEventListener('input',e => {
+  if (sending) return;
+  if(e.target.hasAttribute('aria-invalid')) checkField(e.target);
+  setStatus('');
+  fallback.hidden = true;
+  one('.send-mail').href='mailto:apa7881@gmail.com';
 });
+function setSending(on) {
+  sending = on;
+  submit.setAttribute('aria-disabled', String(on));
+  submit.textContent = on ? 'שולחים את הפרטים…' : 'שליחת פרטים';
+  for(const field of [...fields,form.elements.namedItem('message')]) field.readOnly = on;
+}
 function mailDraft(data) {
-  const body = ['שלום הרב אריאל,','נשמח שתחזרו אלינו בנוגע לבית הספר מאירים.','שם ההורה: '+data.name.trim(),'טלפון: '+data.phone.trim(),data.email && 'אימייל: '+data.email.trim(),data.message.trim()].filter(Boolean).join('\r\n');
+  const body = ['שלום,','נשמח שתחזרו אלינו בנוגע לבית הספר מאירים.','שם ההורה: '+data.name.trim(),'טלפון: '+data.phone.trim(),data.email && 'אימייל: '+data.email.trim(),data.message.trim()].filter(Boolean).join('\r\n');
   return 'mailto:apa7881@gmail.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
 }
 form.addEventListener('submit',async e => {
   e.preventDefault();
-  if (submit.disabled) return;
-  if (!validPhone(tel.value)) {
-    tel.setCustomValidity('נא להזין מספר טלפון תקין, כולל קידומת.');
-    tel.reportValidity();
+  if (sending) return;
+  const invalid = fields.filter(field => !checkField(field));
+  if (invalid.length) {
+    setStatus(invalid.length === 1 ? 'יש לתקן את השדה המסומן לפני השליחה.' : 'יש לתקן את השדות המסומנים לפני השליחה.','bad');
+    invalid[0].focus({preventScroll:true});
+    invalid[0].closest('div').scrollIntoView({block:'center',behavior:'instant'});
     return;
   }
   const data = Object.fromEntries(new FormData(form));
@@ -219,9 +297,8 @@ form.addEventListener('submit',async e => {
   const body = {...data, _url:location.origin+location.pathname};
   one('.send-mail').href = mailDraft(data);
   fallback.hidden = true;
-  submit.disabled = true;
-  submit.textContent = 'שולחים את הפרטים…';
-  setStatus('');
+  setSending(true);
+  setStatus('הפנייה נשלחת.');
   const timeout = new AbortController();
   const timer = setTimeout(() => timeout.abort(), 14000);
   try {
@@ -234,15 +311,20 @@ form.addEventListener('submit',async e => {
     const activation = /activat|confirm your email|verify your email/i.test(result.message || '');
     if (!response.ok || activation || ![true,'true'].includes(result.success)) throw new Error('Unconfirmed');
     form.reset();
+    one('.send-mail').href='mailto:apa7881@gmail.com';
     setStatus('תודה! הפנייה התקבלה ונחזור אליכם בהקדם.','ok');
   } catch {
     setStatus('לא הצלחנו לאשר את השליחה. אפשר להעביר את הפרטים ישירות במייל או לפנות בוואטסאפ.','bad');
     fallback.hidden = false;
   } finally {
     clearTimeout(timer);
-    submit.disabled = false;
-    submit.textContent = 'שליחת פרטים';
-    statusLine.focus({preventScroll:true});
-    statusLine.scrollIntoView({block:'nearest'});
+    setSending(false);
+    // Do not pull a visitor away from another link or dialog while a response is pending.
+    if (form.contains(document.activeElement)) {
+      statusLine.focus({preventScroll:true});
+      statusLine.scrollIntoView({block:'center',behavior:'instant'});
+    }
   }
 });
+// Keep native form validation if this enhancement could not load.
+form.noValidate = true;
