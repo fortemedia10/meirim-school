@@ -1,7 +1,7 @@
 'use strict';
 const one = (query, scope = document) => scope.querySelector(query);
 const many = (query, scope = document) => Array.from(scope.querySelectorAll(query));
-const wa = 'https://wa.me/972504447935';
+const wa = 'https://wa.me/972556635748';
 many('[data-wa]').forEach(link => {
   link.href = wa + '?text=' + encodeURIComponent(link.dataset.wa);
 });
