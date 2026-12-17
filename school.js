@@ -18,7 +18,7 @@ function openMenu(open) {
 }
 // Keep the disclosure and its links adjacent in reading order on narrow screens.
 const actions = one('.bar-actions');
-const narrow = matchMedia('(max-width: 60em), (max-width: 960px)');
+const narrow = matchMedia('(max-width: 73em), (max-width: 1168px)');
 function adaptMenu() {
   const compact = narrow.matches || document.documentElement.classList.contains('acc-large');
   if (bar.classList.contains('compact') === compact) return;
@@ -77,7 +77,7 @@ function updateActive(){
     if (y <= marker) current = i;
   });
   // On larger screens the FAQ and directions are side by side.
-  if (current === 4 && one('#location').getBoundingClientRect().left < one('.questions').getBoundingClientRect().left && location.hash !== '#location') current = 3;
+  if (sections[current].id === 'location' && one('#location').getBoundingClientRect().left < one('.questions').getBoundingClientRect().left && location.hash !== '#location') current = sections.indexOf(one('#parents'));
   if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = sections.length - 1;
   if (current === last) return;
   last = current;
@@ -93,18 +93,25 @@ window.addEventListener('load',updateActive);
 updateActive();
 
 const photos = [
+  ["awards", "גאים בהישגים", "שלושה תלמידים עם מדליות ותעודות הערכה לצד מנהל בית הספר", 28],
   ['autumn','יוצרים עם עלי שלכת','תלמיד מחזיק דבק ולפניו עלי שלכת ודף בשיעור יצירה',39],
+  ["outing", "יוצאים יחד ליום כיף", "שני חברים בהפסקת אוכל במתחם משחקים", 42],
   ['pencils','לומדים בקבוצות','ארבעה תלמידים עובדים בחוברות סביב שולחן משותף',51],
   ['candles','מדליקים נרות זיכרון','תלמידים מדליקים נרות לזכר הרב עובדיה יוסף',50],
+  ["writing", "מתרגלים כתיבה", "תלמיד בחולצה לבנה כותב בעיפרון בחוברת", 43],
   ['friends','חוגגים יום הולדת בכיתה','שני תלמידים מחייכים מאחורי שולחן עם עוגה וכיבוד בכיתה',32],
+  ["medal", "רגע של גאווה", "תלמיד עונד מדליה ומציג את התעודה שקיבל לצד המנהל", 40],
   ['leaves','הסתיו מגיע לכיתה','תלמידים ממיינים עלי שלכת על השולחן בכיתה',33],
   ['workbooks','עבודה בחוברות','שני תלמידים קוראים וכותבים בחוברות',32],
   ['yard','הפסקה בחצר','שולחנות טניס שולחן בחצר בית הספר',51],
   ['group','מתרגלים יחד','שלושה תלמידים מתרגלים כתיבה בקבוצה',47],
   ['heritage','פינת זיכרון','תמונת הרב עובדיה יוסף ונרות זיכרון בצורת אותיות על שולחן',48],
+  ["light", "מדליקים נר זיכרון", "תלמיד מדליק נר בטקס יום הזיכרון לשואה ולגבורה", 47],
   ['reading','שעת קריאה','שני תלמידים קוראים סיפור מאויר',43],
+  ["reading-day", "טקס יום הזיכרון לשואה ולגבורה", "תלמיד במשקפיים מקריא קטע בטקס יום השואה", 28],
   ['prayer','רגע של תפילה','תלמיד מכסה את עיניו בכף ידו ליד תמונת הרב',50],
   ['english','שיעור אנגלית','קבוצה בכיתה מתרגלת מילים באנגלית',47],
+  ["homework", "לומדים בכיתה", "תלמיד מתרגל קריאה וכתיבה בחוברת הלימוד", 43],
   ['remember','תפילה משותפת','תלמידים לצד נרות זיכרון דולקים. אחד מהם מכסה את עיניו בשתי ידיו',37]
 ].map(([key,caption,alt,y]) => ({key,caption,alt,y,src:'photos/'+key+(key==='yard'?'.jpeg':'.webp')}));
 const featured = ['friends','autumn','pencils','candles'].map(key => photos.find(p => p.key === key));
@@ -154,15 +161,40 @@ const full = one('.full');
 const showAll = one('.see-all');
 const privacy = one('#privacy');
 const limit = 5;
+const albumLinks = many('.album .memory');
+const ceremonyPhotos = albumLinks.map(link => ({
+  src:link.href, caption:link.dataset.caption, alt:one('img',link).alt
+}));
+let collection = photos;
+function openPhoto(list, index, trigger) {
+  collection = list;
+  displayPhoto(index);
+  openDialog(viewer,trigger);
+}
+[...albumLinks,one('.open-ceremony')].forEach((link,i) => {
+  const index = i % ceremonyPhotos.length;
+  link.setAttribute('aria-haspopup','dialog');
+  link.setAttribute('aria-controls','viewer');
+  link.setAttribute('aria-label',link.classList.contains('memory') ?
+    'הגדלה. '+photoDescription(index,ceremonyPhotos) : 'לכל התמונות ממסיבת הסידור, '+ceremonyPhotos.length+' תמונות');
+  link.addEventListener('click',e => {
+    if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openPhoto(ceremonyPhotos,index,link);
+  });
+});
+one('.album').classList.add('ready');
+albumLinks[3].insertAdjacentHTML('beforeend','<span aria-hidden="true" dir="ltr">+3</span>');
+one('span',showAll).textContent = 'לכל התמונות (' + photos.length + ')';
 let currentPhoto = 0;
 function displayPhoto(n) {
-  currentPhoto = (n + photos.length) % photos.length;
-  const photo = photos[currentPhoto];
-  one('.viewer-update').textContent = photoDescription(currentPhoto,photos);
+  currentPhoto = (n + collection.length) % collection.length;
+  const photo = collection[currentPhoto];
+  one('.viewer-update').textContent = photoDescription(currentPhoto,collection);
   full.src = photo.src;
   full.alt = photo.alt;
-  one('figcaption span').textContent = photo.caption;
-  one('figcaption bdi').textContent = (currentPhoto + 1) + ' / ' + photos.length;
+  one('figcaption span',viewer).textContent = photo.caption;
+  one('figcaption bdi',viewer).textContent = (currentPhoto + 1) + ' / ' + collection.length;
 }
 const tiles = photos.map((photo, i) => {
   const tile = document.createElement('button');
@@ -181,8 +213,7 @@ const tiles = photos.map((photo, i) => {
   tile.append(img);
   tile.insertAdjacentHTML('beforeend','<span class="magnify" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span>');
   tile.addEventListener('click',() => {
-    displayPhoto(i);
-    openDialog(viewer,tile);
+    openPhoto(photos,i,tile);
   });
   gallery.append(tile);
   return tile;
@@ -200,7 +231,7 @@ one('.prev').addEventListener('click',() => displayPhoto(currentPhoto - 1));
 one('.next').addEventListener('click',() => displayPhoto(currentPhoto + 1));
 viewer.addEventListener('keydown', e => {
   if(e.altKey || e.metaKey || e.ctrlKey) return;
-  const ids = {ArrowLeft:currentPhoto+1,ArrowRight:currentPhoto-1,Home:0,End:photos.length-1};
+  const ids = {ArrowLeft:currentPhoto+1,ArrowRight:currentPhoto-1,Home:0,End:collection.length-1};
   if(Object.prototype.hasOwnProperty.call(ids,e.key)){
     e.preventDefault();
     displayPhoto(ids[e.key]);
@@ -328,3 +359,45 @@ form.addEventListener('submit',async e => {
 });
 // Keep native form validation if this enhancement could not load.
 form.noValidate = true;
+
+// Keep the three MP4 files off the network until a visitor chooses a film.
+;(() => {
+  const player = one('#film-player');
+  if (!player || typeof player.showModal !== 'function') return;
+  const video = one('video', player);
+  const error = one('.film-error', player);
+  let activeCard;
+  many('#films .film-card').forEach(card => {
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.setAttribute('aria-controls', player.id);
+    card.addEventListener('click', e => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      activeCard = card;
+      one('#film-name').textContent = one('strong',card).textContent;
+      one('a', error).href = card.href;
+      error.hidden = true;
+      video.poster = one('img',card).src;
+      video.src = card.href;
+      openDialog(player, card);
+      video.play().catch(() => { /* Native play controls remain available. */ });
+    });
+  });
+  one('.closer',player).addEventListener('click', () => player.close());
+  player.addEventListener('click', e => {
+    if (e.target !== player) return;
+    const bounds = player.getBoundingClientRect();
+    if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) player.close();
+  });
+  video.addEventListener('error', () => {
+    if (player.open && video.error) error.hidden = false;
+  });
+  player.addEventListener('close', () => {
+    if (player.open) return;
+    video.pause();
+    video.removeAttribute('src');
+    video.removeAttribute('poster');
+    video.load();
+    activeCard?.focus({preventScroll:true});
+  });
+})();
