@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="photos/logo.webp" type="image/webp">
   <link rel="preload" href="fonts/heebo.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="photos/friends.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script defer src="school.js?v=4"></script>
+  <link rel="preload" href="photos/classroom.webp" as="image">
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="school.js?v=5"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -116,7 +116,7 @@
         <div class="shot">
           <div class="photo-back"></div>
           <div class="photo-window">
-            <img class="hero-photo friends" alt="שני תלמידים מחייכים מאחורי שולחן עם עוגה וכיבוד בכיתה" src="photos/friends.webp" fetchpriority="high" draggable="false">
+            <img class="hero-photo classroom" alt="תלמידי מאירים מחזיקים שקיות חטיפים ומחייכים בכיתה" src="photos/classroom.webp" fetchpriority="high" draggable="false">
           </div>
           <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
           <svg class="friend-heart" viewBox="0 0 108 102" aria-hidden="true">
@@ -131,7 +131,7 @@
         </div>
         <div class="sr-only hero-update" dir="rtl" role="status" aria-atomic="true"></div>
         <div class="pagers" role="group" aria-label="מעבר בין תמונות">
-          <button type="button" aria-label="תמונה 1, חברים בכיתה" aria-pressed="true"></button>
+          <button type="button" aria-label="תמונה 1, רגע מתוק בכיתה" aria-pressed="true"></button>
           <button type="button" aria-label="תמונה 2, יצירה עם עלי שלכת" aria-pressed="false"></button>
           <button type="button" aria-label="תמונה 3, למידה בקבוצה" aria-pressed="false"></button>
           <button type="button" aria-label="תמונה 4, הדלקת נרות" aria-pressed="false"></button>
@@ -175,7 +175,7 @@
     <div class="wrap">
       <h2 id="films-title" class="headline">מאירים בסרטונים<svg aria-hidden="true"><use href="#ray"/></svg></h2>
       <div class="film-list">
-        <a class="film-card" href="films/clip1.mp4" aria-label="לצפייה ביום במאירים, 50 שניות">
+        <a class="film-card" href="films/clip1.mp4?v=2" aria-label="לצפייה ביום במאירים, 50 שניות">
           <span class="film-still">
             <img loading="lazy" decoding="async" width="540" height="960" src="films/clip1.webp" alt="" style="object-position:50% 37%">
             <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z"/></svg></span>
@@ -200,7 +200,7 @@
       <details class="film-text">
         <summary>לקריאת תיאורי הסרטונים ודברי המנהל</summary>
         <h3>יום במאירים</h3>
-        <p>לצלילי מוזיקה קצבית, התלמידים לומדים בקבוצות, משחקים בכדור בחצר, יוצרים מעלי שלכת ומתנסים בעבודה במחשב. בהמשך הם מדליקים נרות וחוגגים יום הולדת בכיתה. על המסך מופיעות המילים ״לומדים, שואלים, צומחים״.</p>
+        <p>לצלילי מוזיקה קצבית, התלמידים לומדים בקבוצות, משחקים בכדור בחצר, יוצרים מעלי שלכת ומתנסים בעבודה במחשב. בהמשך הם מדליקים נרות ומתפללים יחד. על המסך מופיעות המילים ״לומדים, שואלים, צומחים״.</p>
         <h3>דבר המנהל, הרב אריאל פרץ</h3>
         <p>הרב אריאל פרץ פונה להורים מחצר בית הספר. לצד דבריו נראים שיעורים בכיתה, משחק כדורגל בחצר והרב גרוסמן מברך תלמיד שמחזיק בסידור שקיבל.</p>
         <h4>דברי הרב בסרטון</h4>
@@ -218,7 +218,7 @@
         <button class="round closer" type="button" autofocus aria-label="סגירת הסרטון">×</button>
       </div>
       <video controls playsinline preload="none" aria-labelledby="film-name"></video>
-      <p class="film-error" hidden role="alert">הסרטון לא נטען. <a href="films/clip1.mp4">אפשר לפתוח אותו ישירות.</a></p>
+      <p class="film-error" hidden role="alert">הסרטון לא נטען. <a href="films/clip1.mp4?v=2">אפשר לפתוח אותו ישירות.</a></p>
     </dialog>
   </section>
   <section class="wrap block ceremony" id="siddur" tabindex="-1" aria-labelledby="siddur-title">
@@ -252,7 +252,7 @@
         <img loading="lazy" src="photos/autumn.webp" alt="תלמיד מחזיק דבק ולפניו עלי שלכת ודף בשיעור יצירה">
         <img loading="lazy" src="photos/pencils.webp" alt="ארבעה תלמידים עובדים בחוברות סביב שולחן משותף">
         <img loading="lazy" src="photos/candles.webp" alt="תלמידים מדליקים נרות לזכר הרב עובדיה יוסף">
-        <img loading="lazy" src="photos/friends.webp" alt="שני תלמידים מחייכים מאחורי שולחן עם עוגה וכיבוד בכיתה">
+        <img loading="lazy" src="photos/classroom.webp" alt="תלמידי מאירים מחזיקים שקיות חטיפים ומחייכים בכיתה">
         <img loading="lazy" src="photos/leaves.webp" alt="תלמידים ממיינים עלי שלכת על השולחן בכיתה">
         <img loading="lazy" src="photos/workbooks.webp" alt="שני תלמידים קוראים וכותבים בחוברות">
         <img loading="lazy" src="photos/yard.jpeg" alt="שולחנות טניס שולחן בחצר בית הספר">

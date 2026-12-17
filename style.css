@@ -85,7 +85,7 @@ h1{font-size:clamp(3.35rem,5.2vw,4.7rem);line-height:1.075;margin:13px 0 28px;le
 .photo-back{transform:rotate(12deg) translate(-1.8%,.6%) scale(1.018);background:#a0daf6}
 .photo-window{touch-action:pan-y pinch-zoom;user-select:none}
 .hero-photo{width:100%;height:100%;object-fit:cover;object-position:center 41%;max-width:none}
-.hero-photo.friends{object-position:center 27.5%;transform:scale(1.58);transform-origin:53% 37%}
+.hero-photo.classroom{object-position:43% 50%}
 .hero-photo.autumn{object-position:50% 37%}
 .hero-photo.candles{object-position:50% 46%}
 .shot>svg{position:absolute;pointer-events:none}
@@ -286,7 +286,6 @@ figcaption bdi{direction:ltr;color:#cde3fa;white-space:nowrap}
  .actions .button{min-height:47px;font-size:1rem;padding:10px 15px;gap:6px}
  .intro{padding-block:6px 11px}
  .shot{aspect-ratio:1.08}
- .hero-photo.friends{transform:scale(1.52);transform-origin:53% 41%}
  .reasons{grid-template-columns:1fr 1fr;gap:18px}
  .benefit{padding:24px 28px 27px}
  .benefit p{font-size:1.06rem}
@@ -329,7 +328,6 @@ figcaption bdi{direction:ltr;color:#cde3fa;white-space:nowrap}
  .visual{width:min(91%,412px);margin:0}
  .shot{aspect-ratio:1.34}
  .photo-back{transform:rotate(10deg) translate(-1.8%,.4%) scale(1.01)}
- .hero-photo.friends{transform:scale(1.54);transform-origin:53% 37%}
  .sun{width:26%;top:0;left:-5%}
  .flight{width:44%;left:-22%;bottom:0}
  .friend-heart{bottom:6%;width:17%}
